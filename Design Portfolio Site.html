@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Graphic Design & Video Production</title>
+    <style>
+        :root {
+            --color-white: rgba(255, 255, 255, 1);
+            --color-black: rgba(0, 0, 0, 1);
+            --color-cream-50: rgba(252, 252, 249, 1);
+            --color-gray-200: rgba(245, 245, 245, 1);
+            --color-gray-400: rgba(119, 124, 124, 1);
+            --color-slate-500: rgba(98, 108, 113, 1);
+            --color-slate-900: rgba(19, 52, 59, 1);
+            --color-teal-500: rgba(33, 128, 141, 1);
+            --color-teal-600: rgba(29, 116, 128, 1);
+            --color-teal-700: rgba(26, 104, 115, 1);
+            
+            --font-family-base: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-size-base: 14px;
+            --font-size-lg: 16px;
+            --font-size-xl: 18px;
+            --font-size-2xl: 20px;
+            --font-size-3xl: 24px;
+            --font-size-4xl: 30px;
+            
+            --space-8: 8px;
+            --space-16: 16px;
+            --space-20: 20px;
+            --space-24: 24px;
+            --space-32: 32px;
+            --space-48: 48px;
+            
+            --radius-base: 8px;
+            --radius-lg: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family-base);
+            background-color: var(--color-cream-50);
+            color: var(--color-slate-900);
+            line-height: 1.6;
+        }
+
+        /* Header Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-20) var(--space-24);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: var(--font-size-xl);
+            font-weight: 700;
+            color: var(--color-slate-900);
+            text-decoration: none;
+            letter-spacing: -1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: var(--space-32);
+        }
+
+        nav a {
+            color: var(--color-slate-900);
+            text-decoration: none;
+            font-size: var(--font-size-base);
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--color-teal-500);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-teal-500);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: var(--space-48) var(--space-24);
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(var(--font-size-3xl), 5vw, var(--font-size-4xl));
+            margin-bottom: var(--space-16);
+            line-height: 1.2;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: var(--font-size-lg);
+            color: var(--color-slate-500);
+            max-width: 600px;
+            margin: 0 auto var(--space-24);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: var(--space-16);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: var(--space-16) var(--space-24);
+            border-radius: var(--radius-base);
+            border: none;
+            cursor: pointer;
+            font-size: var(--font-size-base);
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--color-teal-500);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--color-teal-600);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(33, 128, 141, 0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--color-slate-900);
+            border: 2px solid var(--color-slate-900);
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-gray-200);
+            transform: translateY(-2px);
+        }
+
+        /* Portfolio Section */
+        .portfolio {
+            padding: var(--space-48) var(--space-24);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: var(--font-size-3xl);
+            margin-bottom: var(--space-48);
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-16);
+            margin-bottom: var(--space-48);
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: var(--space-8) var(--space-20);
+            border: 2px solid transparent;
+            background: var(--color-gray-200);
+            color: var(--color-slate-900);
+            border-radius: var(--radius-base);
+            cursor: pointer;
+            font-size: var(--font-size-base);
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--color-teal-500);
+            color: white;
+            border-color: var(--color-teal-500);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-24);
+            margin-bottom: var(--space-48);
+        }
+
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--radius-lg);
+            background: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .portfolio-image {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            background: linear-gradient(135deg, var(--color-gray-200) 0%, var(--color-teal-500) 100%);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--font-size-lg);
+            color: rgba(0, 0, 0, 0.3);
+            font-weight: 500;
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(33, 128, 141, 0.95);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-16);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        .overlay-icon {
+            width: 48px;
+            height: 48px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--font-size-2xl);
+        }
+
+        .overlay-text {
+            color: white;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .portfolio-info {
+            padding: var(--space-20);
+        }
+
+        .portfolio-category {
+            font-size: var(--font-size-base);
+            color: var(--color-teal-500);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: var(--space-8);
+        }
+
+        .portfolio-title {
+            font-size: var(--font-size-lg);
+            font-weight: 700;
+            margin-bottom: var(--space-8);
+            color: var(--color-slate-900);
+        }
+
+        .portfolio-description {
+            font-size: var(--font-size-base);
+            color: var(--color-slate-500);
+            line-height: 1.5;
+        }
+
+        /* About Section */
+        .about {
+            padding: var(--space-48) var(--space-24);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-48);
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: var(--font-size-3xl);
+            margin-bottom: var(--space-24);
+            font-weight: 700;
+        }
+
+        .about-text p {
+            font-size: var(--font-size-base);
+            color: var(--color-slate-500);
+            margin-bottom: var(--space-16);
+            line-height: 1.8;
+        }
+
+        .skills {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-16);
+            margin-top: var(--space-32);
+        }
+
+        .skill-item {
+            background: var(--color-gray-200);
+            padding: var(--space-16);
+            border-radius: var(--radius-base);
+            text-align: center;
+            font-weight: 600;
+            color: var(--color-slate-900);
+            transition: all 0.3s ease;
+        }
+
+        .skill-item:hover {
+            background: var(--color-teal-500);
+            color: white;
+            transform: translateY(-4px);
+        }
+
+        .about-image {
+            width: 100%;
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, var(--color-teal-500) 0%, var(--color-teal-600) 100%);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: var(--space-48) var(--space-24);
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: var(--font-size-3xl);
+            margin-bottom: var(--space-24);
+            font-weight: 700;
+        }
+
+        .contact-form {
+            display: grid;
+            gap: var(--space-16);
+            margin-top: var(--space-32);
+        }
+
+        .form-group {
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: var(--space-8);
+            font-weight: 600;
+            font-size: var(--font-size-base);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: var(--space-12) var(--space-16);
+            border: 2px solid var(--color-gray-200);
+            border-radius: var(--radius-base);
+            font-family: var(--font-family-base);
+            font-size: var(--font-size-base);
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--color-teal-500);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--color-slate-900);
+            color: white;
+            text-align: center;
+            padding: var(--space-32) var(--space-24);
+            margin-top: var(--space-48);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-20);
+            margin-bottom: var(--space-16);
+        }
+
+        .social-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--color-teal-500);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: var(--space-16);
+                font-size: var(--font-size-base);
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: var(--space-32);
+            }
+
+            .skills {
+                grid-template-columns: 1fr;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: var(--font-size-2xl);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <header>
+        <nav>
+            <a href="#" class="logo">Portfolio</a>
+            <ul>
+                <li><a href="#portfolio">Portofolio</a></li>
+                <li><a href="#about">Tentang</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Graphic Design & Video Production</h1>
+        <p>Menciptakan konten visual yang memorable dan engaging untuk brand Anda. Spesialis dalam game design, esports content, dan promotional materials.</p>
+        <div class="cta-buttons">
+            <button class="btn btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Hubungi Saya</button>
+            <button class="btn btn-secondary" onclick="document.getElementById('portfolio').scrollIntoView({behavior: 'smooth'})">Lihat Karya</button>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="portfolio" id="portfolio">
+        <h2 class="section-title">Portofolio Terbaru</h2>
+        
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">Semua</button>
+            <button class="filter-btn" data-filter="graphic-design">Graphic Design</button>
+            <button class="filter-btn" data-filter="video">Video Production</button>
+            <button class="filter-btn" data-filter="game">Game Design</button>
+        </div>
+
+        <div class="portfolio-grid">
+            <!-- Project 1 -->
+            <div class="portfolio-item" data-category="graphic-design">
+                <div class="portfolio-image">📱 Mobile Legends Poster</div>
+                <div class="portfolio-overlay">
+                    <div class="overlay-icon">👁️</div>
+                    <div class="overlay-text">Lihat Detail</div>
+                </div>
+                <div class="portfolio-info">
+                    <div class="portfolio-category">Graphic Design</div>
+                    <h3 class="portfolio-title">Mobile Legends Promotional Poster</h3>
+                    <p class="portfolio-description">Poster promosi untuk hero terbaru dengan visual yang eye-catching dan typography yang bold.</p>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="portfolio-item" data-category="video">
+                <div class="portfolio-image">🎬 Game Top-Up Campaign</div>
+                <div class="portfolio-overlay">
+                    <div class="overlay-icon">▶️</div>
+                    <div class="overlay-text">Tonton Video</div>
+                </div>
+                <div class="portfolio-info">
+                    <div class="portfolio-category">Video Production</div>
+                    <h3 class="portfolio-title">Game Top-Up Service Campaign</h3>
+                    <p class="portfolio-description">Video promosi 30 detik untuk layanan top-up game dengan motion graphics yang smooth dan engaging.</p>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="portfolio-item" data-category="graphic-design">
+                <div class="portfolio-image">🎨 Esports Tournament Banner</div>
+                <div class="portfolio-overlay">
+                    <div class="overlay-icon">👁️</div>
+                    <div class="overlay-text">Lihat Detail</div>
+                </div>
+                <div class="portfolio-info">
+                    <div class="portfolio-category">Graphic Design</div>
+                    <h3 class="portfolio-title">Esports Tournament Banner Series</h3>
+                    <p class="portfolio-description">Serangkaian banner untuk turnamen esports dengan design yang modern dan energetic.</p>
+                </div>
+            </div>
+
+            <!-- Project 4 -->
+            <div class="portfolio-item" data-category="game">
+                <div class="portfolio-image">🎮 Roblox Game Thumbnail</div>
+                <div class="portfolio-overlay">
+                    <div class="overlay-icon">🎮</div>
+                    <div class="overlay-text">Detail Proyek</div>
+                </div>
+                <div class="portfolio-info">
+                    <div class="portfolio-category">Game Design</div>
+                    <h3 class="portfolio-title">Roblox Game Thumbnail Design</h3>
+                    <p class="portfolio-description">Thumbnail berkualitas tinggi untuk game Roblox yang meningkatkan click-through rate hingga 40%.</p>
+                </div>
+            </div>
+
+            <!-- Project 5 -->
+            <div class="portfolio-item" data-category="video">
+                <div class="portfolio-image">🎥 Instagram Reels Pack</div>
+                <div class="portfolio-overlay">
+                    <div class="overlay-icon">▶️</div>
+                    <div class="overlay-text">Lihat Portfolio</div>
+                </div>
+                <div class="portfolio-info">
+                    <div class="portfolio-category">Video Production</div>
+                    <h3 class="portfolio-title">Instagram Reels & TikTok Content</h3>
+                    <p class="portfolio-description">Paket konten video pendek untuk social media dengan editing yang trendy dan musik yang tepat.</p>
+                </div>
+            </div>
+
+            <!-- Project 6 -->
+            <div class="portfolio-item" data-category="graphic-design">
+                <div class="portfolio-image">🌟 Brand Identity System</div>
+                <div class="portfolio-overlay">
+                    <div class="overlay-icon">👁️</div>
+                    <div class="overlay-text">Lihat Detail</div>
+                </div>
+                <div class="portfolio-info">
+                    <div class="portfolio-category">Graphic Design</div>
+                    <h3 class="portfolio-title">Gaming Brand Identity System</h3>
+                    <p class="portfolio-description">Sistem identitas lengkap mencakup logo, color palette, typography, dan brand guidelines.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h2 class="section-title">Tentang Saya</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <h2>Creative Designer & Content Creator</h2>
+                <p>Saya adalah content creator dan digital designer berpengalaman yang spesialisasi dalam menciptakan konten visual yang engaging untuk industri gaming dan esports.</p>
+                <p>Dengan keahlian dalam graphic design, video production, dan game design, saya telah membantu berbagai brand game dan esports mencapai target audience mereka melalui konten yang memorable dan impactful.</p>
+                <p>Setiap proyek yang saya tangani didekati dengan passion dan perhatian terhadap detail untuk memastikan hasil yang melebihi ekspektasi klien.</p>
+                
+                <div class="skills">
+                    <div class="skill-item">Graphic Design</div>
+                    <div class="skill-item">Video Editing</div>
+                    <div class="skill-item">Motion Graphics</div>
+                    <div class="skill-item">Game Design</div>
+                    <div class="skill-item">Social Media Marketing</div>
+                    <div class="skill-item">Adobe Creative Suite</div>
+                </div>
+            </div>
+            <div class="about-image">👨‍💻</div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2>Mari Kolaborasi</h2>
+        <p style="color: var(--color-slate-500); margin-bottom: var(--space-24);">Apakah Anda memiliki proyek yang menarik? Hubungi saya dan mari kita ciptakan sesuatu yang awesome bersama-sama!</p>
+        
+        <form class="contact-form" onsubmit="handleSubmit(event)">
+            <div class="form-group">
+                <label for="name">Nama Anda</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="message">Pesan</label>
+                <textarea id="message" name="message" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Kirim Pesan</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="social-links">
+            <a href="https://instagram.com" target="_blank">Instagram</a>
+            <a href="https://behance.net" target="_blank">Behance</a>
+            <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+        </div>
+        <p>&copy; 2026 Portfolio. All rights reserved. Dibuat dengan ❤️</p>
+    </footer>
+
+    <script>
+        // Portfolio Filter
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                button.classList.add('active');
+
+                const filter = button.dataset.filter;
+
+                portfolioItems.forEach(item => {
+                    if (filter === 'all' || item.dataset.category === filter) {
+                        item.style.display = 'block';
+                        setTimeout(() => {
+                            item.style.opacity = '1';
+                        }, 0);
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Form Submission
+        function handleSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            // Simulate form submission
+            alert(`Terima kasih ${name}! Pesan Anda telah dikirim. Saya akan menghubungi Anda di ${email} segera.`);
+            
+            // Reset form
+            event.target.reset();
+        }
+
+        // Smooth scroll behavior
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
